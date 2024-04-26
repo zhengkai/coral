@@ -33,8 +33,8 @@ func (ey *entry[V]) set(v V, expire *time.Time, err error) {
 	ey.v = v
 	ey.expire = expire
 	ey.err = err
+	ey.done = true
 	ey.once.Do(func() {
-		ey.done = true
 		ey.mux.Unlock()
 	})
 }

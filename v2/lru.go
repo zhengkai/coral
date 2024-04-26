@@ -32,6 +32,9 @@ func (c *lru[K, V]) Set(k K, v V, expire *time.Time) {
 	c.mux.Lock()
 	ey, ok := c.pool[k].check()
 	if ok {
+		if ey == nil {
+			ey = newEntry[V]()
+		}
 		ey.set(v, expire, nil)
 		c.list.MoveToFront(ey.cur)
 		c.mux.Unlock()
