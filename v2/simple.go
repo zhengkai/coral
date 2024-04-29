@@ -20,11 +20,9 @@ func NewSimple[K comparable, V any](load Load[K, V]) Cache[K, V] {
 }
 
 func (c *simple[K, V]) Set(k K, v V, expire *time.Time) {
-	en := &entry[V]{
-		v:      v,
-		expire: expire,
-		done:   true,
-	}
+	en := newEntry[V]()
+	en.set(v, expire, nil)
+
 	c.mux.Lock()
 	c.pool[k] = en
 	c.mux.Unlock()

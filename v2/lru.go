@@ -41,12 +41,11 @@ func (c *lru[K, V]) Set(k K, v V, expire *time.Time) {
 		return
 	}
 
-	ne := &entry[V]{
-		v:      v,
-		expire: expire,
-		done:   true,
-		cur:    c.list.PushFront(k),
-	}
+	ne := newEntry[V]()
+	ne.set(v, expire, nil)
+
+	ne.cur = c.list.PushFront(k)
+
 	c.pool[k] = ne
 	c.slim()
 	c.mux.Unlock()
