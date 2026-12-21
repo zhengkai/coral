@@ -1,5 +1,8 @@
 # Coral
 
+[![Unit testing](https://github.com/zhengkai/coral/actions/workflows/unit-testing.yml/badge.svg)](https://github.com/zhengkai/coral/actions/workflows/unit-testing.yml)
+[![Coverage Status](https://coveralls.io/repos/github/zhengkai/coral/badge.svg?branch=v3)](https://coveralls.io/github/zhengkai/coral?branch=v3)
+
 Coral 是一个只依赖 Go 标准库的进程内缓存，适合**多个 goroutine 会同时请求同一份数据，而加载一次又比较贵**的场景。
 
 假设一份商品详情刚过期，100 个请求同时到达。即使用了并发安全的 map，100 个请求也可能都查到缓存未命中，接着各自查询数据库。Coral 把查找和加载放在一次 `Get` 里。共享同一个缓存实例时，第一个请求登记加载，加载期间到达的同 key 请求等待并共享结果。其他 key 可以同时加载。
