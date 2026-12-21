@@ -1,0 +1,64 @@
+goos: linux
+goarch: amd64
+pkg: github.com/zhengkai/coral/v3
+cpu: Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz
+BenchmarkGet/sync/hot           	 5474934	        45.10 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sync/hot-2         	 7833052	        31.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sync/spread        	 3113625	        86.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sync/spread-2      	 4697468	        47.53 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sync/mixed         	 2784595	        82.77 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/sync/mixed-2       	 4114804	        58.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/rw/hot             	 5428689	        43.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/rw/hot-2           	 2468491	        91.26 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/rw/spread          	 5520663	        54.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/rw/spread-2        	 3014283	        85.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/rw/mixed           	 5236519	        55.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/rw/mixed-2         	 3429944	        65.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttl/hot            	 1897411	       128.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttl/hot-2          	 3446257	        68.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttl/spread         	 1004317	       210.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttl/spread-2       	 2311856	       117.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttl/mixed          	  919480	       258.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/ttl/mixed-2        	 2033001	       120.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/stats/hot          	 4418989	        54.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/stats/hot-2        	 4330594	        54.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/stats/spread       	 2593801	       100.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/stats/spread-2     	 3067855	        72.60 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/stats/mixed        	 2345486	       127.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/stats/mixed-2      	 3228124	        78.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/lru/hot            	 3460501	        62.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/lru/hot-2          	 2427973	        83.20 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/lru/spread         	 1227967	       200.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/lru/spread-2       	  684554	       388.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/lru/mixed          	  944739	       224.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/lru/mixed-2        	  832888	       439.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/clock/hot          	 4409553	        56.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/clock/hot-2        	 7572121	        27.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/clock/spread       	 1863697	       123.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/clock/spread-2     	 3614384	        67.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/clock/mixed        	 1882368	       144.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGet/clock/mixed-2      	 2973613	        70.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFunc                   	 7266860	        34.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFunc-2                 	 7340088	        35.04 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReload                 	  283266	       898.6 ns/op	     208 B/op	       5 allocs/op
+BenchmarkReload-2               	  395853	       627.3 ns/op	     208 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=0     	  209467	      1035 ns/op	     170 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=0-2   	  295024	      1062 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=100   	  314990	      1231 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=100-2 	  328479	      1138 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=1000           	  267058	      1099 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=1000-2         	  274399	      1146 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=2000           	  317330	      1049 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/lru/buffer=2000-2         	  326346	      1072 ns/op	     168 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=0            	  177540	      1474 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=0-2          	  186465	      1529 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=100          	  172388	      1399 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=100-2        	  155498	      1356 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=1000         	  198133	      1331 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=1000-2       	  244866	      1474 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=2000         	  269791	      1565 ns/op	     169 B/op	       5 allocs/op
+BenchmarkEvict/clock/buffer=2000-2       	  208724	      1255 ns/op	     169 B/op	       5 allocs/op
+BenchmarkFlight                          	  316348	       766.3 ns/op	         1.000 loads/op	     160 B/op	       4 allocs/op
+BenchmarkFlight-2                        	  309199	       887.6 ns/op	         0.6424 loads/op	     102 B/op	       2 allocs/op
+PASS
+ok  	github.com/zhengkai/coral/v3	20.270s
